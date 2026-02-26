@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Create New Account</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #6d5dfc, #7c3aed);
+}
+
+/* ===== Form Card ===== */
+.form-container {
+  background: white;
+  width: 420px;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* Header */
+.form-container h2 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.form-container p {
+  text-align: center;
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+/* Flexbox fields */
+.form-group {
+  display: flex;
+  gap: 10px;
+}
+
+.form-group input {
+  flex: 1;
+}
+
+/* Inputs */
+input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+/* Error text */
+.error {
+  color: red;
+  font-size: 12px;
+}
+
+/* Button */
+button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  background: #6d5dfc;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #5b4bf3;
+}
+
+/* Success */
+.success {
+  color: green;
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .form-container {
+    width: 90%;
+  }
+  .form-group {
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="form-container">
+  <h2>Create New Account</h2>
+  <p>Your Profile</p>
+
+  <form id="registerForm">
+    <!-- Full Name -->
+    <input type="text" id="name" placeholder="Full Name">
+    <div class="error" id="nameError"></div>
+
+    <!-- Email -->
+    <input type="email" id="email" placeholder="Email">
+    <div class="error" id="emailError"></div>
+
+    <!-- Password -->
+    <input type="password" id="password" placeholder="Password">
+    <div class="error" id="passwordError"></div>
+
+    <!-- Confirm Password -->
+    <input type="password" id="confirmPassword" placeholder="Confirm Password">
+    <div class="error" id="confirmError"></div>
+
+    <!-- Submit -->
+    <button type="submit">Submit</button>
+
+    <div class="success" id="successMsg"></div>
+  </form>
+</div>
+
+<script>
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  // Clear messages
+  document.querySelectorAll(".error").forEach(el => el.textContent = "");
+  successMsg.textContent = "";
+
+  let valid = true;
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const confirmPassword = document.getElementById("confirmPassword").value;
+
+  // Name validation
+  if (name === "") {
+    nameError.textContent = "Full Name is required";
+    valid = false;
+  }
+
+  // Email validation
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailPattern.test(email)) {
+    emailError.textContent = "Enter a valid email address";
+    valid = false;
+  }
+
+  // Password validation
+  if (password.length < 6) {
+    passwordError.textContent = "Password must be at least 6 characters";
+    valid = false;
+  }
+
+  // Confirm password
+  if (password !== confirmPassword) {
+    confirmError.textContent = "Passwords do not match";
+    valid = false;
+  }
+
+  // Success
+  if (valid) {
+    successMsg.textContent = "Registration Successful!";
+    console.log({
+      fullName: name,
+      email: email,
+      password: password
+    });
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Search & Filter Users</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#eef1ff,#dfe6ff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+/* CONTAINER */
+.container{
+    width:100%;
+    max-width:650px;
+    background:#fff;
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 12px 30px rgba(0,0,0,0.12);
+    animation:fadeUp .7s ease;
+}
+
+@keyframes fadeUp{
+    from{opacity:0;transform:translateY(30px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+h2{
+    text-align:center;
+    color:#4b00ff;
+    margin-bottom:20px;
+}
+
+/* FILTER BAR */
+.controls{
+    display:flex;
+    gap:12px;
+    margin-bottom:20px;
+    flex-wrap:wrap;
+}
+
+input, select{
+    flex:1;
+    min-width:180px;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    outline:none;
+    transition:.3s;
+}
+
+input:focus, select:focus{
+    border-color:#4b00ff;
+    box-shadow:0 0 0 3px rgba(75,0,255,0.15);
+}
+
+/* USER LIST */
+.user-list{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.user-card{
+    background:#f7f8ff;
+    padding:14px 16px;
+    border-radius:10px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    animation:slideIn .35s ease;
+    transition:.3s;
+}
+
+.user-card:hover{
+    transform:translateX(5px);
+    background:#eef0ff;
+}
+
+@keyframes slideIn{
+    from{opacity:0;transform:translateX(-20px);}
+    to{opacity:1;transform:translateX(0);}
+}
+
+.role{
+    padding:4px 10px;
+    border-radius:20px;
+    font-size:12px;
+    color:#fff;
+}
+
+.admin{background:#4b00ff;}
+.user{background:#00a86b;}
+
+/* EMPTY STATE */
+.empty{
+    text-align:center;
+    padding:25px;
+    color:#888;
+    display:none;
+    animation:pop .4s ease;
+}
+
+@keyframes pop{
+    from{opacity:0;transform:scale(.8);}
+    to{opacity:1;transform:scale(1);}
+}
+
+.empty span{
+    display:block;
+    font-size:40px;
+    margin-bottom:8px;
+}
+
+/* MOBILE */
+@media(max-width:600px){
+    .controls{
+        flex-direction:column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>User Search & Filter</h2>
+
+    <div class="controls">
+        <input type="text" id="searchInput" placeholder="Search by name...">
+        <select id="roleFilter">
+            <option value="All">All Roles</option>
+            <option value="Admin">Admin</option>
+            <option value="User">User</option>
+        </select>
+    </div>
+
+    <div class="user-list" id="userList"></div>
+
+    <div class="empty" id="emptyState">
+        <span>😕</span>
+        No results found
+    </div>
+</div>
+
+<script>
+
+/* ===== DATA (TASK REQUIREMENT) ===== */
+const users = [
+    { name: "Aditya", role: "Admin" },
+    { name: "Rohit", role: "User" },
+    { name: "Sneha", role: "User" },
+    { name: "Priya", role: "Admin" },
+    { name: "Aman", role: "User" }
+];
+
+/* ELEMENTS */
+const searchInput = document.getElementById("searchInput");
+const roleFilter = document.getElementById("roleFilter");
+const userList = document.getElementById("userList");
+const emptyState = document.getElementById("emptyState");
+
+/* RENDER FUNCTION */
+function renderUsers(filteredUsers){
+
+    userList.innerHTML = "";
+
+    if(filteredUsers.length === 0){
+        emptyState.style.display = "block";
+        return;
+    }
+
+    emptyState.style.display = "none";
+
+    filteredUsers.forEach(user => {
+
+        const card = document.createElement("div");
+        card.className = "user-card";
+
+        card.innerHTML = `
+            <strong>${user.name}</strong>
+            <span class="role ${user.role.toLowerCase()}">${user.role}</span>
+        `;
+
+        userList.appendChild(card);
+    });
+}
+
+/* FILTER LOGIC (REAL TIME) */
+function filterUsers(){
+
+    const searchValue = searchInput.value.toLowerCase();
+    const roleValue = roleFilter.value;
+
+    const filtered = users.filter(user => {
+
+        const matchName =
+            user.name.toLowerCase().includes(searchValue);
+
+        const matchRole =
+            roleValue === "All" || user.role === roleValue;
+
+        return matchName && matchRole;
+    });
+
+    renderUsers(filtered);
+}
+
+/* EVENTS */
+searchInput.addEventListener("input", filterUsers);
+roleFilter.addEventListener("change", filterUsers);
+
+/* INITIAL LOAD */
+renderUsers(users);
+
+</script>
+
+</body>
+</html>
